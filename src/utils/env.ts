@@ -14,11 +14,11 @@ const getBooleanEnv = (key: string, fallback = false) => {
   if (value === undefined) {
     return fallback;
   }
-  return value === 'true';
+  return value === 'true' || value === true;
 };
 
 export const ENV = {
-  apiUrl: getEnv('EXPO_PUBLIC_API_URL', 'https://api.workwell.example.com'),
-  realtimeUrl: getEnv('EXPO_PUBLIC_REALTIME_URL', 'wss://ws.workwell.example.com'),
-  useMocks: getBooleanEnv('EXPO_PUBLIC_USE_MOCKS', true),
+  apiUrl: getEnv('EXPO_PUBLIC_API_URL', 'https://webapp-workwell-558424.azurewebsites.net/api/v1'),
+  realtimeUrl: getEnv('EXPO_PUBLIC_REALTIME_URL', 'wss://webapp-workwell-558424.azurewebsites.net/ws'),
+  useMocks: getBooleanEnv('EXPO_PUBLIC_USE_MOCKS', false),
 };

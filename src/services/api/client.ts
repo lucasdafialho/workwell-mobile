@@ -5,13 +5,13 @@ import { STORAGE_KEYS } from '../../utils/constants';
 import { useAuthStore } from '../../store/authStore';
 
 type RefreshResponse = {
-  accessToken: string;
+  token: string;
   refreshToken: string;
 };
 
 const client = axios.create({
   baseURL: ENV.apiUrl,
-  timeout: 10000,
+  timeout: 5000,
 });
 
 client.interceptors.request.use(async (config) => {
@@ -38,11 +38,11 @@ client.interceptors.response.use(
       originalRequest._retry = true;
 
       try {
-        const refreshResponse = await client.post<RefreshResponse>('/auth/refresh', {
+        const refreshResponse = await client.post<RefreshResponse>('/Auth/refresh', {
           refreshToken,
         });
 
-        const { accessToken: newAccessToken, refreshToken: newRefreshToken } = refreshResponse.data;
+        const { token: newAccessToken, refreshToken: newRefreshToken } = refreshResponse.data;
         const currentUser = useAuthStore.getState().user;
 
         if (currentUser) {

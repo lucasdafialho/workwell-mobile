@@ -15,12 +15,13 @@ export const useAuth = () => {
     setLoading(true);
     setError(null);
     try {
-      const data = await authService.login({ email, password });
+      const data = await authService.login(email, password);
       setCredentials(data);
       await SecureStore.setItemAsync(STORAGE_KEYS.onboardingCompleted, 'true');
       return data.user;
-    } catch (error) {
-      setError('Não foi possível autenticar. Verifique suas credenciais e tente novamente.');
+    } catch (error: any) {
+      const errorMessage = error?.response?.data?.message || error?.message || 'Não foi possível autenticar. Verifique suas credenciais e tente novamente.';
+      setError(errorMessage);
       throw error;
     } finally {
       setIsAuthenticating(false);
@@ -33,13 +34,20 @@ export const useAuth = () => {
     setLoading(true);
     setError(null);
     try {
-      const data = await authService.signup({ name, email, company, password });
+      const empresaId = company ? parseInt(company, 10) : undefined;
+      
+      if (company && isNaN(empresaId as number)) {
+        throw new Error('O ID da empresa deve ser um número válido.');
+      }
+      
+      const data = await authService.signup(name, email, password, empresaId);
       setCredentials(data);
       await SecureStore.setItemAsync(STORAGE_KEYS.onboardingCompleted, 'true');
       completeOnboarding();
       return data.user;
-    } catch (error) {
-      setError('Não foi possível concluir o cadastro. Tente novamente em instantes.');
+    } catch (error: any) {
+      const errorMessage = error?.message || error?.response?.data?.message || 'Não foi possível concluir o cadastro. Tente novamente em instantes.';
+      setError(errorMessage);
       throw error;
     } finally {
       setIsAuthenticating(false);
@@ -51,6 +59,8 @@ export const useAuth = () => {
     setLoading(true);
     try {
       await authService.logout();
+      await SecureStore.deleteItemAsync(STORAGE_KEYS.onboardingCompleted);
+    } catch (error) {
     } finally {
       clearSession();
       setLoading(false);

@@ -28,6 +28,10 @@ export const useCheckIns = () => {
       const created = await checkinService.create(payload);
       addItem(created);
       return created;
+    } catch (error: any) {
+      const errorMessage = error?.message || 'Não foi possível criar o check-in. Tente novamente.';
+      setError(errorMessage);
+      throw error;
     } finally {
       setLoading(false);
     }

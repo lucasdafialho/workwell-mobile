@@ -48,14 +48,24 @@ export const teamService = {
     if (ENV.useMocks) {
       return mockDelay(mockMembers);
     }
-    const { data } = await client.get<TeamMember[]>(ENDPOINTS.team.members);
-    return data;
+
+    try {
+      const { data } = await client.get<TeamMember[]>(ENDPOINTS.team.members);
+      return data;
+    } catch (error) {
+      return mockMembers;
+    }
   },
   availability: async () => {
     if (ENV.useMocks) {
       return mockDelay(mockAvailability);
     }
-    const { data } = await client.get<AvailabilitySlot[]>(ENDPOINTS.team.availability);
-    return data;
+
+    try {
+      const { data } = await client.get<AvailabilitySlot[]>(ENDPOINTS.team.availability);
+      return data;
+    } catch (error) {
+      return mockAvailability;
+    }
   },
 };

@@ -32,9 +32,22 @@ export const AppNavigator = () => {
           SecureStore.getItemAsync(STORAGE_KEYS.refreshToken),
         ]);
 
-        if (accessToken && refreshToken) {
-          const profile = await authService.me();
-          setCredentials({ user: profile, accessToken, refreshToken });
+        if (accessToken && refreshToken && accessToken.trim() !== '' && refreshToken.trim() !== '') {
+          try {
+            const profile = await authService.me();
+            if (profile && profile.id) {
+              setCredentials({ user: profile, accessToken, refreshToken });
+            } else {
+              throw new Error('Invalid user profile');
+            }
+          } catch (error) {
+            await SecureStore.deleteItemAsync(STORAGE_KEYS.accessToken);
+            await SecureStore.deleteItemAsync(STORAGE_KEYS.refreshToken);
+            await SecureStore.deleteItemAsync(STORAGE_KEYS.onboardingCompleted);
+            clearSession();
+          }
+        } else {
+          clearSession();
         }
       } catch (error) {
         clearSession();

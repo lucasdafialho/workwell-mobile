@@ -23,8 +23,8 @@ import { Surface } from '../../components/layout/Surface';
 import { Input } from '../../components/forms/Input';
 
 const initialState = {
-  email: 'demo@workwell.com',
-  password: 'workwell123',
+  email: '',
+  password: '',
 };
 
 type Props = NativeStackScreenProps<AuthStackParamList, AuthRoutes.Login>;
@@ -107,10 +107,6 @@ export const LoginScreen = ({ navigation }: Props) => {
           <Animated.View style={{ opacity: formOpacity, transform: [{ translateY: formTranslateY }] }}>
             <Surface glass style={styles.formCard}>
               <Text style={styles.formTitle}>Acesse sua conta</Text>
-              <Text style={styles.helperText}>
-                Use <Text style={styles.helperHighlight}>demo@workwell.com</Text> e a senha{' '}
-                <Text style={styles.helperHighlight}>workwell123</Text> para explorar a experiência completa.
-              </Text>
 
               <Input
                 label="E-mail corporativo"

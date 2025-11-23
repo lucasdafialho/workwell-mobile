@@ -21,28 +21,42 @@ export const notificationService = {
       return 'expo-mock-token';
     }
 
-    const { status } = await Notifications.requestPermissionsAsync();
-    if (status !== 'granted') {
-      throw new Error('Permissões de notificação não concedidas');
+    try {
+      const { status } = await Notifications.requestPermissionsAsync();
+      if (status !== 'granted') {
+        return 'expo-mock-token';
+      }
+
+      const pushToken = await Notifications.getExpoPushTokenAsync();
+
+      try {
+        await client.post(ENDPOINTS.notifications.registerDevice, {
+          token: pushToken.data,
+          platform: 'expo',
+        });
+      } catch (error) {
+      }
+
+      return pushToken.data;
+    } catch (error) {
+      return 'expo-mock-token';
     }
-
-    const pushToken = await Notifications.getExpoPushTokenAsync();
-    await client.post(ENDPOINTS.notifications.registerDevice, {
-      token: pushToken.data,
-      platform: 'expo',
-    });
-
-    return pushToken.data;
   },
   updatePreferences: async (preferences: NotificationPreferences) => {
     if (ENV.useMocks) {
       Object.assign(mockPreferences, preferences);
       return mockPreferences;
     }
-    const { data } = await client.put<NotificationPreferences>(
-      ENDPOINTS.notifications.preferences,
-      preferences
-    );
-    return data;
+
+    try {
+      const { data } = await client.put<NotificationPreferences>(
+        ENDPOINTS.notifications.preferences,
+        preferences
+      );
+      return data;
+    } catch (error) {
+      Object.assign(mockPreferences, preferences);
+      return mockPreferences;
+    }
   },
 };

@@ -81,11 +81,12 @@ export const SignupScreen = ({ navigation }: Props) => {
 
           <View style={styles.row}>
             <View style={[styles.fieldGroup, styles.rowItem]}>
-              <Text style={styles.label}>Empresa</Text>
+              <Text style={styles.label}>ID da Empresa</Text>
               <TextInput
                 style={styles.input}
-                placeholder="Nome da empresa"
+                placeholder="Ex: 1, 2, 3..."
                 placeholderTextColor={palette.muted}
+                keyboardType="numeric"
                 value={form.company}
                 onChangeText={(text) => handleChange('company', text)}
               />

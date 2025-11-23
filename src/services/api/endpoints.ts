@@ -1,15 +1,29 @@
 export const ENDPOINTS = {
   auth: {
-    login: '/auth/login',
-    signup: '/auth/signup',
-    me: '/auth/me',
+    login: '/Auth/login',
+    signup: '/Auth/register',
+    refresh: '/Auth/refresh',
+    logout: '/Auth/logout',
   },
   checkIns: {
-    base: '/checkins',
+    base: '/CheckIns',
+    me: '/CheckIns/me',
+    byId: (id: number) => `/CheckIns/${id}`,
+    statistics: '/CheckIns/me/statistics',
+  },
+  burnout: {
+    predict: '/Burnout/predict/me',
+    predictById: (userId: number) => `/Burnout/predict/${userId}`,
+    train: '/Burnout/train-model',
+  },
+  aiAssistant: {
+    chat: '/AIAssistant/chat',
+    recommendations: '/AIAssistant/recommendations',
+    analyzeSentiment: '/AIAssistant/analyze-sentiment',
   },
   metrics: {
     dashboard: '/metrics/dashboard',
-    burnoutRisk: '/metrics/burnout-risk',
+    burnoutRisk: '/Burnout/predict/me',
   },
   team: {
     members: '/team/members',
@@ -17,7 +31,7 @@ export const ENDPOINTS = {
   },
   chat: {
     history: '/chat/history',
-    send: '/chat/send',
+    send: '/AIAssistant/chat',
   },
   notifications: {
     registerDevice: '/notifications/device',
