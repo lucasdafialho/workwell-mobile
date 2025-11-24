@@ -2,6 +2,14 @@
 
 Aplicativo mobile desenvolvido em React Native com Expo para monitoramento de saúde mental e produtividade em ambientes de trabalho híbrido. Interface moderna e intuitiva com integração completa com o backend .NET e módulo de IA.
 
+## Vídeo Demonstrativo
+
+Assista ao vídeo demonstrativo do projeto:
+
+[![WorkWell Mobile - Demonstração](https://img.youtube.com/vi/dMGUCtpUvUs/0.jpg)](https://www.youtube.com/watch?v=dMGUCtpUvUs)
+
+[Link direto: https://www.youtube.com/watch?v=dMGUCtpUvUs](https://www.youtube.com/watch?v=dMGUCtpUvUs)
+
 ## Índice
 
 - [Sobre o Projeto](#sobre-o-projeto)

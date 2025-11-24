@@ -23,7 +23,7 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_COMMIT_HASH": "a65a025033e42acb1f4022d453373e962a4f295b"
+        "EXPO_PUBLIC_COMMIT_HASH": "9a8a96d5b93abdf963f866d179c3ff9859860ff7"
       }
     }
   },
